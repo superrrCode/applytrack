@@ -67,5 +67,11 @@ test("wrong password shows an error", async ({ page }) => {
   await page.getByLabel("Email").fill("nobody@example.com");
   await page.getByLabel("Password").fill("whatever-123");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("alert")).toHaveText("Wrong email or password");
+  // Next.js adds its own hidden route announcer with role="alert", so look inside the form.
+  await expect(page.locator("form").getByRole("alert")).toHaveText("Wrong email or password");
+});
+
+test("pages need a session: signed-out visitors are sent to sign in", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/login$/);
 });

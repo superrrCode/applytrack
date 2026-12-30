@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import {
   DndContext,
@@ -10,9 +12,9 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
-import { STAGES, STAGE_LABEL, type Application, type Stage } from "../api";
-import { useApplications, useDue, useMoveStage } from "../hooks";
-import ApplicationForm from "../components/ApplicationForm";
+import { STAGES, STAGE_LABEL, type Application, type Stage } from "@/lib/api";
+import { useApplications, useDue, useMoveStage } from "@/lib/hooks";
+import ApplicationForm from "@/components/ApplicationForm";
 
 function timeLeft(iso: string) {
   const hours = Math.round((new Date(iso).getTime() - Date.now()) / 3_600_000);

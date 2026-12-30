@@ -1,3 +1,5 @@
+"use client";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type Application, type Resume, type Stage, type Stats } from "./api";
 

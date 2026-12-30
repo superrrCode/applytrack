@@ -1,11 +1,14 @@
 {
   "name": "applytrack",
   "private": true,
-  "workspaces": ["server", "web"],
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "dev": "npm run dev -w server & npm run dev -w web",
     "build": "npm run build -w web && npm run build -w server",
-    "start": "npm run start -w server",
+    "start": "npm run start -w server & npm run start -w web",
     "seed": "npm run seed -w server",
     "test": "npm test -w server",
     "test:e2e": "npm run test:e2e -w web",

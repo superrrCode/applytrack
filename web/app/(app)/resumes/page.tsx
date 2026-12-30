@@ -1,6 +1,8 @@
+"use client";
+
 import { useState, type FormEvent } from "react";
-import { api } from "../api";
-import { useRefreshAll, useResumes } from "../hooks";
+import { api } from "@/lib/api";
+import { useRefreshAll, useResumes } from "@/lib/hooks";
 
 export default function ResumesPage() {
   const { data: resumes = [] } = useResumes();

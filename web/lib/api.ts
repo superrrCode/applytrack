@@ -67,11 +67,10 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = import.meta.env.VITE_API_URL ?? "";
-
 // Small fetch wrapper: sends cookies, parses JSON and turns error responses into ApiError.
+// Calls go to /api on this same site; next.config.ts forwards them to the Express server.
 export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
-  const res = await fetch(`${BASE}/api${path}`, {
+  const res = await fetch(`/api${path}`, {
     method: options.method ?? "GET",
     credentials: "include",
     headers: options.body ? { "Content-Type": "application/json" } : undefined,

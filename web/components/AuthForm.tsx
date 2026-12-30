@@ -1,16 +1,16 @@
-import { useState, type FormEvent } from "react";
-import { Link, Navigate } from "react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { api, type User } from "../api";
-import { useUser } from "../auth";
+"use client";
 
-export default function AuthPage({ mode }: { mode: "login" | "register" }) {
-  const { data: user } = useUser();
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { api, type User } from "@/lib/api";
+
+export default function AuthForm({ mode }: { mode: "login" | "register" }) {
+  const router = useRouter();
   const client = useQueryClient();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-
-  if (user) return <Navigate to="/" replace />;
   const isRegister = mode === "register";
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -21,9 +21,9 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
     try {
       const { user } = await api<{ user: User }>(`/auth/${mode}`, { method: "POST", body: form });
       client.setQueryData(["me"], user);
+      router.replace("/");
     } catch (err) {
       setError((err as Error).message);
-    } finally {
       setBusy(false);
     }
   }
@@ -34,9 +34,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
         <h1 className="mb-1 text-2xl font-semibold tracking-tight">
           Apply<span className="text-brand-600">Track</span>
         </h1>
-        <p className="mb-6 text-sm text-stone-500">
-          Every application, deadline and reply in one place.
-        </p>
+        <p className="mb-6 text-sm text-stone-500">Every application, deadline and reply in one place.</p>
         <form onSubmit={submit} className="space-y-4 rounded-lg border border-stone-200 bg-white p-6">
           <h2 className="text-lg font-medium">{isRegister ? "Create your account" : "Sign in"}</h2>
           {isRegister && (
@@ -67,10 +65,16 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
         </form>
         <p className="mt-4 text-center text-sm text-stone-500">
           {isRegister ? "Already have an account? " : "New here? "}
-          <Link to={isRegister ? "/login" : "/register"} className="font-medium text-brand-600">
+          <Link href={isRegister ? "/login" : "/register"} className="font-medium text-brand-600">
             {isRegister ? "Sign in" : "Create an account"}
           </Link>
         </p>
+        {!isRegister && (
+          <p className="mt-2 text-center text-xs text-stone-400">
+            Just looking? Demo account:{" "}
+            <span className="whitespace-nowrap">demo@applytrack.dev / demo-password-1</span>
+          </p>
+        )}
       </div>
     </div>
   );

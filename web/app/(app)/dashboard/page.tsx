@@ -1,6 +1,8 @@
+"use client";
+
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { STAGES, STAGE_LABEL, type Breakdown } from "../api";
-import { useStats } from "../hooks";
+import { STAGES, STAGE_LABEL, type Breakdown } from "@/lib/api";
+import { useStats } from "@/lib/hooks";
 
 function Metric({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return (

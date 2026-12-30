@@ -26,12 +26,12 @@ to the same company twice, and shows which job sites and which résumé versions
 
 | Part | Tools |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, dnd-kit, Recharts |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, Recharts |
 | Backend | Node.js, Express 5, TypeScript, Zod validation |
 | Database | PostgreSQL with plain SQL migrations (no ORM) |
 | Auth | bcrypt password hashing, JWT in an httpOnly cookie, rate-limited sign-in |
 | Testing | Vitest + Supertest API tests against a real Postgres, Playwright browser tests |
-| Delivery | GitHub Actions CI, Docker, one server that also hosts the built React app |
+| Delivery | GitHub Actions CI, Docker image for the API, Next.js frontend ready for Vercel |
 
 ## Run it locally
 
@@ -42,7 +42,7 @@ docker compose up -d          # starts Postgres on :5432
 npm install
 cp .env.example server/.env
 npm run seed -w server        # optional: demo account demo@applytrack.dev / demo-password-1
-npm run dev                   # API on :4000, app on http://localhost:5173
+npm run dev                   # API on :4000, app on http://localhost:3000
 ```
 
 ## Tests
@@ -62,5 +62,7 @@ See [docs/how-it-works.md](docs/how-it-works.md) for the data model, the request
 
 ## Deploying
 
-The Dockerfile builds one image that serves both the API and the React app. It runs on Render, Railway or Fly.io
-with a managed Postgres: set `DATABASE_URL` and `JWT_SECRET`, and the server runs its migrations on start.
+- **API**: the Dockerfile builds the Express server. It runs on Render, Railway or Fly.io with a managed Postgres
+  (I use Supabase). Set `DATABASE_URL` and `JWT_SECRET`; migrations run on start.
+- **Frontend**: deploy `web/` to Vercel and set `API_URL` to the API's address. Next.js forwards `/api/*` to it,
+  so the browser only ever talks to one domain and the session cookie stays first-party.

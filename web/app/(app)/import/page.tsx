@@ -1,6 +1,8 @@
+"use client";
+
 import { useState, type ChangeEvent } from "react";
-import { api } from "../api";
-import { useRefreshAll } from "../hooks";
+import { api } from "@/lib/api";
+import { useRefreshAll } from "@/lib/hooks";
 
 interface Result {
   imported: number;

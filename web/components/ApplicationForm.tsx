@@ -1,6 +1,8 @@
+"use client";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { api, ApiError, STAGES, STAGE_LABEL, type Application } from "../api";
-import { useRefreshAll, useResumes } from "../hooks";
+import { api, ApiError, STAGES, STAGE_LABEL, type Application } from "@/lib/api";
+import { useRefreshAll, useResumes } from "@/lib/hooks";
 
 // <input type="datetime-local"> wants local time without a zone: "2026-12-31T18:00".
 function toLocalInput(iso: string | null) {

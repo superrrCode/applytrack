@@ -1,12 +1,12 @@
-# One image that builds the React app and serves it from the Express API.
+# Image for the Express API. The Next.js frontend deploys separately (for example on Vercel).
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY server/package.json server/
 COPY web/package.json web/
-RUN npm ci
-COPY . .
-RUN npm run build
+RUN npm ci -w server
+COPY server server
+RUN npm run build -w server
 
 FROM node:22-slim
 WORKDIR /app
@@ -16,7 +16,6 @@ COPY server/package.json server/
 COPY web/package.json web/
 RUN npm ci --omit=dev -w server
 COPY --from=build /app/server/dist server/dist
-COPY --from=build /app/web/dist web/dist
 WORKDIR /app/server
 EXPOSE 4000
 CMD ["node", "dist/index.js"]
